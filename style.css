@@ -7,7 +7,7 @@
 }
 
 :root {
-  --u: 1px;                  /* positions are real pixels: the page is a large scrollable canvas */
+  --u: calc(100vw / 1920);   /* 1 design pixel: the top left link area scales with the screen width */
   --blue: #4f99ff;           /* R79 G153 B255 */
 }
 
@@ -31,8 +31,8 @@ body { background: #000; color: #fff; min-height: 100vh; }
 .stage {
   position: relative;
   min-height: 100vh;
-  --fs1: 32px;
-  --fs2: 19px;
+  --fs1: max(16px, calc(var(--u) * 32));
+  --fs2: max(11px, calc(var(--u) * 19));
 }
 
 .item {
@@ -43,7 +43,7 @@ body { background: #000; color: #fff; min-height: 100vh; }
   align-items: center;
   white-space: nowrap;
 }
-.item.center { left: calc(960 * var(--u)); transform: translateX(-50%); }
+.item.center { left: 50%; transform: translateX(-50%); }
 
 /* Style1: black frame, blue stroke, Times New Roman Italic */
 .s1 {
@@ -63,6 +63,11 @@ body { background: #000; color: #fff; min-height: 100vh; }
   color: #fff;
   padding: 0.42em;                 /* 8 px at 19 px */
 }
+
+/* links inside Style2 text: same white, underlined on hover */
+.s2 a { color: inherit; text-decoration: none; }
+.s2 a:hover { text-decoration: underline; }
+.s2 a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* Column of Style2 paragraphs (About page) */
 .item.col {
